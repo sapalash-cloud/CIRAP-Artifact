@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<title>CIRAP পোস্টার — এআই-সহায়ক প্রকল্প প্রণয়ন ও জ্ঞানভাণ্ডার পাইলট উদ্যোগ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@500;600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#181433;
+    --paper:#FFFBF3;
+    --indigo:#241E63;
+    --indigo-deep:#150F42;
+    --coral:#FF5A5F;
+    --sun:#FFB800;
+    --violet:#7C3AED;
+    --sky:#0EA5E9;
+    --teal:#06A77D;
+    --orange:#FB7A3C;
+    --pink:#E4368C;
+    --emerald:#16A34A;
+    --card-radius: 22px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Hind Siliguri',sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(circle at 8% 8%, rgba(255,184,0,0.35), transparent 40%),
+      radial-gradient(circle at 95% 12%, rgba(14,165,233,0.30), transparent 42%),
+      radial-gradient(circle at 90% 95%, rgba(228,54,140,0.28), transparent 45%),
+      radial-gradient(circle at 5% 90%, rgba(6,167,125,0.28), transparent 42%),
+      linear-gradient(180deg,#2A1F6E 0%, #1A1348 100%);
+    padding:28px 16px 60px;
+  }
+  .poster{
+    max-width:1180px;
+    margin:0 auto;
+    background:var(--paper);
+    border-radius:32px;
+    overflow:hidden;
+    box-shadow:0 40px 90px rgba(10,6,40,0.55);
+    border:6px solid var(--indigo-deep);
+  }
+
+  /* ===== HEADER ===== */
+  .header{
+    position:relative;
+    background:linear-gradient(135deg,var(--indigo) 0%, #3A2E9C 55%, var(--violet) 100%);
+    color:#fff;
+    padding:34px 44px 30px;
+    overflow:hidden;
+  }
+  .header::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(circle, rgba(255,255,255,0.10) 2px, transparent 2.4px);
+    background-size:26px 26px;
+    opacity:0.5;
+  }
+  .gov-line{
+    font-family:'Poppins',sans-serif;
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:#FFE79A;
+    font-weight:600;
+    position:relative; z-index:2;
+  }
+  .gov-line b{color:#fff;}
+  .header-flex{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:28px;
+    position:relative; z-index:2;
+    margin-top:10px;
+  }
+  .header-text{flex:1; min-width:0;}
+  .eyebrow-pill{
+    display:inline-flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,0.14);
+    border:1px solid rgba(255,255,255,0.35);
+    padding:6px 16px 6px 10px;
+    border-radius:999px;
+    font-family:'Poppins',sans-serif;
+    font-size:13px; font-weight:600;
+    margin-bottom:14px;
+  }
+  .title-main{
+    font-family:'Baloo Da 2',sans-serif;
+    font-weight:800;
+    font-size:44px;
+    line-height:1.22;
+    margin:0 0 10px;
+    text-shadow:0 4px 18px rgba(0,0,0,0.25);
+  }
+  .title-main .hl{color:var(--sun);}
+  .subtitle{
+    font-size:19px;
+    font-weight:500;
+    color:#E7E2FF;
+    max-width:640px;
+    line-height:1.6;
+  }
+  .presenter-strip{
+    margin-top:18px;
+    display:inline-flex; flex-wrap:wrap; gap:10px 22px;
+    background:rgba(21,15,66,0.35);
+    border:1px dashed rgba(255,255,255,0.4);
+    border-radius:14px;
+    padding:12px 20px;
+    font-size:15px;
+  }
+  .presenter-strip strong{color:var(--sun); font-weight:700;}
+  .header-illustration{ width:186px; flex-shrink:0; }
+
+  /* ===== SECTION SCAFFOLDING ===== */
+  .body-grid{
+    padding:34px 34px 10px;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .card{
+    background:#fff;
+    border-radius:var(--card-radius);
+    padding:22px 22px 24px;
+    border:2px solid rgba(24,20,51,0.06);
+    box-shadow:0 10px 26px rgba(24,20,51,0.06);
+    position:relative;
+    display:flex; flex-direction:column;
+  }
+  .card.span2{grid-column:span 2;}
+  .card.span3{grid-column:span 3;}
+  .tag{
+    display:inline-flex; align-items:center; gap:10px;
+    font-family:'Baloo Da 2',sans-serif;
+    font-weight:700;
+    font-size:20px;
+    margin-bottom:12px;
+    color:var(--accent, var(--indigo));
+  }
+  .num-badge{
+    font-family:'Poppins',sans-serif;
+    font-weight:700;
+    font-size:13px;
+    color:#fff;
+    background:var(--accent, var(--indigo));
+    width:30px;height:30px;border-radius:50%;
+    display:inline-flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .icon-badge{
+    width:44px;height:44px;border-radius:14px;
+    background:var(--accent, var(--indigo));
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    box-shadow:0 6px 14px color-mix(in srgb, var(--accent,#241E63) 45%, transparent);
+  }
+  .icon-badge svg{width:24px;height:24px;}
+  .card p, .card li{
+    font-size:16.5px;
+    line-height:1.65;
+    color:#3A3560;
+    margin:0 0 6px;
+  }
+  .card ul{margin:0; padding-inline-start:20px;}
+  .card ul li{margin-bottom:6px;}
+  .card-head{display:flex; align-items:center; gap:12px; margin-bottom:14px;}
+  .card-head .titles{display:flex; flex-direction:column;}
+  .eyebrow-en{font-family:'Poppins',sans-serif; font-size:11.5px; font-weight:600; letter-spacing:0.06em; color:#8B84B8; text-transform:uppercase;}
+  .card-title{font-family:'Baloo Da 2',sans-serif; font-weight:700; font-size:21px; color:var(--ink); line-height:1.3;}
+
+  /* Chip pills */
+  .chip-row{display:flex; flex-wrap:wrap; gap:9px; margin-top:4px;}
+  .chip{
+    background:color-mix(in srgb, var(--accent,#241E63) 12%, white);
+    color:var(--accent,#241E63);
+    border:1.5px solid color-mix(in srgb, var(--accent,#241E63) 35%, white);
+    font-weight:600; font-size:14.5px;
+    padding:7px 14px; border-radius:999px;
+    display:inline-flex; align-items:center; gap:6px;
+  }
+
+  /* Theory of change flow */
+  .flow{display:flex; align-items:stretch; gap:10px; margin-top:6px;}
+  .flow-step{
+    flex:1;
+    background:linear-gradient(160deg, color-mix(in srgb, var(--accent,#7C3AED) 10%, white), white);
+    border:2px solid color-mix(in srgb, var(--accent,#7C3AED) 30%, white);
+    border-radius:16px;
+    padding:14px 14px;
+    font-size:15px;
+    font-weight:600;
+    color:#332C63;
+    text-align:center;
+  }
+  .flow-arrow{align-self:center; font-size:24px; color:var(--accent,#7C3AED); font-weight:800;}
+
+  /* Roadmap timeline */
+  .timeline{display:flex; gap:16px; margin-top:10px;}
+  .tl-step{
+    flex:1;
+    background:#FFF7E8;
+    border:2px solid #FFE0A3;
+    border-radius:18px;
+    padding:16px 16px 14px;
+    position:relative;
+  }
+  .tl-step .month{
+    font-family:'Baloo Da 2',sans-serif;
+    font-weight:700; font-size:16px;
+    color:var(--orange);
+    display:flex; align-items:center; gap:8px;
+    margin-bottom:6px;
+  }
+  .tl-step p{font-size:15px; margin:0; color:#4A4270;}
+  .tl-connect{
+    position:absolute; top:22px; left:-16px; width:16px; height:3px;
+    background:repeating-linear-gradient(90deg, var(--orange) 0 6px, transparent 6px 10px);
+  }
+
+  /* KPI stats */
+  .kpi-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-top:6px;}
+  .kpi-box{
+    background:linear-gradient(160deg,#FFF0F7,#fff);
+    border:2px solid #FBCFE8;
+    border-radius:16px;
+    padding:14px 12px;
+    text-align:center;
+  }
+  .kpi-num{
+    font-family:'Baloo Da 2',sans-serif;
+    font-weight:800; font-size:30px; color:var(--pink); line-height:1;
+  }
+  .kpi-label{font-size:13.5px; font-weight:600; color:#7A2255; margin-top:6px; line-height:1.35;}
+
+  /* Reflection footer */
+  .footer-band{
+    background:linear-gradient(120deg,var(--indigo-deep),#2C2280 60%, var(--violet));
+    color:#fff;
+    padding:28px 34px 32px;
+    margin-top:14px;
+  }
+  .footer-head{
+    display:flex; align-items:center; gap:14px; margin-bottom:18px;
+  }
+  .footer-head .icon-badge{background:var(--sun);}
+  .footer-head .titles .card-title{color:#fff;}
+  .footer-head .eyebrow-en{color:#D8CCFF;}
+  .reflect-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:14px;
+  }
+  .reflect-chip{
+    background:rgba(255,255,255,0.09);
+    border:1.5px solid rgba(255,255,255,0.28);
+    border-radius:16px;
+    padding:16px 16px;
+    display:flex; align-items:center; gap:12px;
+    font-weight:600; font-size:16px;
+  }
+  .reflect-chip .dot{
+    width:34px;height:34px;border-radius:50%;
+    background:var(--sun); color:var(--indigo-deep);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Poppins',sans-serif; font-weight:700; font-size:14px;
+    flex-shrink:0;
+  }
+  .footer-note{
+    margin-top:22px;
+    text-align:center;
+    font-size:13.5px;
+    color:#C7BEFF;
+    font-family:'Poppins',sans-serif;
+    letter-spacing:0.03em;
+  }
+
+  @media (max-width:900px){
+    .body-grid{grid-template-columns:1fr; padding:24px 20px;}
+    .card.span2, .card.span3{grid-column:span 1;}
+    .kpi-grid, .reflect-grid{grid-template-columns:1fr 1fr;}
+    .timeline{flex-direction:column;}
+    .tl-connect{display:none;}
+    .header-flex{flex-direction:column; text-align:center;}
+    .title-main{font-size:32px;}
+    .header-illustration{width:130px;}
+  }
+</style>
+</head>
+<body>
+<div class="poster">
+
+  <!-- ================= HEADER ================= -->
+  <header class="header">
+    <div class="gov-line"><b>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার</b> &nbsp;•&nbsp; মাধ্যমিক ও উচ্চ শিক্ষা অধিদপ্তর (মাউশি) &nbsp;•&nbsp; পরিকল্পনা ও উন্নয়ন উইং</div>
+    <div class="header-flex">
+      <div class="header-text">
+        <div class="eyebrow-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 2L3 7v6c0 5 4 8 9 9 5-1 9-4 9-9V7l-9-5z" stroke="#FFE79A" stroke-width="2" stroke-linejoin="round"/></svg>
+          CIRAP প্রস্তাবনা — পাইলট প্রকল্প পোস্টার
+        </div>
+        <h1 class="title-main">এআই-সহায়ক প্রকল্প প্রণয়ন ও<br><span class="hl">জ্ঞানভাণ্ডার (Knowledge Repository)</span> পাইলট উদ্যোগ</h1>
+        <p class="subtitle">"ডিজিটাল ট্রান্সফরমেশন অব পাবলিক অফিস" প্রশিক্ষণ কোর্সের ক্যাপস্টোন অ্যাসাইনমেন্ট — বিপিএটিসি–এডিবি যৌথ আয়োজন</p>
+        <div class="presenter-strip">
+          <span>উপস্থাপনায়: <strong>শফিউল আলম</strong></span>
+          <span>পদবি: <strong>উপপরিচালক, পরিকল্পনা ও উন্নয়ন উইং</strong></span>
+          <span>মাউশি অধিদপ্তর, শিক্ষা মন্ত্রণালয়</span>
+        </div>
+      </div>
+      <div class="header-illustration">
+        <!-- friendly officer + AI assistant illustration -->
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+          <circle cx="100" cy="100" r="96" fill="rgba(255,255,255,0.08)"/>
+          <ellipse cx="100" cy="178" rx="58" ry="10" fill="rgba(0,0,0,0.18)"/>
+          <!-- desk -->
+          <rect x="34" y="140" width="132" height="12" rx="4" fill="#3A2E9C"/>
+          <rect x="42" y="152" width="8" height="24" fill="#2C2280"/>
+          <rect x="150" y="152" width="8" height="24" fill="#2C2280"/>
+          <!-- laptop -->
+          <rect x="78" y="112" width="44" height="30" rx="4" fill="#FFB800"/>
+          <rect x="82" y="116" width="36" height="20" rx="2" fill="#241E63"/>
+          <path d="M74 142h52l4 8H70z" fill="#FFD469"/>
+          <!-- person -->
+          <circle cx="72" cy="76" r="18" fill="#FFD9B3"/>
+          <path d="M50 132c2-24 14-38 22-38s20 14 22 38z" fill="#0EA5E9"/>
+          <rect x="60" y="66" width="24" height="10" rx="5" fill="#241E63"/>
+          <!-- AI bot companion -->
+          <rect x="126" y="70" width="40" height="34" rx="10" fill="#FF5A5F"/>
+          <circle cx="138" cy="86" r="4.5" fill="#fff"/>
+          <circle cx="154" cy="86" r="4.5" fill="#fff"/>
+          <rect x="140" y="60" width="12" height="12" rx="3" fill="#FF5A5F"/>
+          <circle cx="146" cy="58" r="4" fill="#FFB800"/>
+          <path d="M126 96l-10 10M166 96l10 10" stroke="#FF5A5F" stroke-width="6" stroke-linecap="round"/>
+          <!-- sparkles -->
+          <path d="M40 46l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#FFE79A"/>
+          <path d="M172 40l2.4 6.4L181 49l-6.6 2.6L172 58l-2.4-6.4L163 49l6.6-2.6z" fill="#7CE7C4"/>
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= BODY GRID ================= -->
+  <div class="body-grid">
+
+    <!-- 02 CHALLENGE -->
+    <section class="card span2" style="--accent:var(--coral)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3l10 18H2L12 3z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 18h.01" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Current challenge</span>
+          <span class="card-title">২. বর্তমান চ্যালেঞ্জ ও ডিজিটাল সম্ভাবনা</span>
+        </div>
+      </div>
+      <p>ডিপিপি (DPP), নীতিপত্র ও বিভিন্ন প্রতিবেদন প্রস্তুতের কাজ পুনরাবৃত্তিমূলক, সময়সাপেক্ষ এবং ব্যক্তিগত অভিজ্ঞতার ওপর নির্ভরশীল। এআই-সহায়ক খসড়া প্রণয়ন এবং একটি ডিজিটাল জ্ঞানভাণ্ডার প্রতিষ্ঠার মাধ্যমে দক্ষতা, সামঞ্জস্য এবং তথ্যভিত্তিক পরিকল্পনা প্রণয়ন নিশ্চিত করা সম্ভব।</p>
+      <div class="chip-row">
+        <span class="chip">⏳ সময়সাপেক্ষ প্রক্রিয়া</span>
+        <span class="chip">🔁 পুনরাবৃত্তিমূলক কাজ</span>
+        <span class="chip">🧑‍💼 ব্যক্তি-নির্ভরতা</span>
+      </div>
+    </section>
+
+    <!-- 03 REFORM -->
+    <section class="card" style="--accent:var(--sun)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 2l2.4 4.9 5.4.8-3.9 3.8.9 5.4L12 14.4 7.2 16.9l.9-5.4-3.9-3.8 5.4-.8L12 2z" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Proposed reform</span>
+          <span class="card-title">৩. প্রস্তাবিত ডিজিটাল সংস্কার</span>
+        </div>
+      </div>
+      <p>ডিপিপি, নীতিপত্র, ধারণাপত্র ও প্রতিবেদন প্রস্তুতের জন্য মানসম্মত প্রম্পট টেমপ্লেট ব্যবহার করে এআই-সহায়ক খসড়া প্রণয়ন ব্যবস্থা চালু করা এবং বাধ্যতামূলক মানবীয় যাচাইসহ একটি অনুসন্ধানযোগ্য ডিজিটাল জ্ঞানভাণ্ডার গড়ে তোলা।</p>
+    </section>
+
+    <!-- 04 THEORY OF CHANGE -->
+    <section class="card span3" style="--accent:var(--violet)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M4 12h16M14 6l6 6-6 6" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Theory of change</span>
+          <span class="card-title">৪. পরিবর্তনের তত্ত্ব (Theory of Change)</span>
+        </div>
+      </div>
+      <div class="flow">
+        <div class="flow-step">এআই-সহায়ক খসড়া প্রণয়ন + ডিজিটাল জ্ঞান ব্যবস্থাপনা বাস্তবায়ন</div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">প্রকল্প প্রণয়ন হবে অধিক দ্রুত, মানসম্মত, স্বচ্ছ ও জবাবদিহিমূলক</div>
+        <div class="flow-arrow">➜</div>
+        <div class="flow-step">তথ্যভিত্তিক সিদ্ধান্ত গ্রহণ ও উন্নত জনসেবা নিশ্চিত হবে</div>
+      </div>
+    </section>
+
+    <!-- 05 STAKEHOLDERS -->
+    <section class="card span2" style="--accent:var(--sky)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><circle cx="8" cy="8" r="3" stroke="#fff" stroke-width="2"/><circle cx="16" cy="8" r="3" stroke="#fff" stroke-width="2"/><path d="M2 20c0-3.5 2.7-6 6-6s6 2.5 6 6M12 20c0-3.5 2.7-6 6-6s4 2.5 4 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Key stakeholders &amp; buy-in</span>
+          <span class="card-title">৫. প্রধান অংশীজন ও সম্পৃক্তকরণ কৌশল</span>
+        </div>
+      </div>
+      <p>পরিকল্পনা ও উন্নয়ন শাখার কর্মকর্তা, আইসিটি সেল, মাউশি ব্যবস্থাপনা, শিক্ষা মন্ত্রণালয় এবং পরিকল্পনা কমিশন — পরামর্শ, পাইলট কার্যক্রমে অংশগ্রহণ ও ব্যবস্থাপনা অনুমোদনের মাধ্যমে সম্পৃক্ত করা হবে।</p>
+      <div class="chip-row">
+        <span class="chip">🏢 পরিকল্পনা ও উন্নয়ন শাখা</span>
+        <span class="chip">💻 আইসিটি সেল</span>
+        <span class="chip">🏛️ মাউশি ব্যবস্থাপনা</span>
+        <span class="chip">🏫 শিক্ষা মন্ত্রণালয়</span>
+        <span class="chip">📊 পরিকল্পনা কমিশন</span>
+      </div>
+    </section>
+
+    <!-- 06 ROADMAP full width -->
+    <section class="card span3" style="--accent:var(--orange)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="16" rx="2" stroke="#fff" stroke-width="2"/><path d="M3 10h18M8 3v4M16 3v4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">3-month implementation roadmap</span>
+          <span class="card-title">৬. তিন মাসের বাস্তবায়ন রোডম্যাপ</span>
+        </div>
+      </div>
+      <div class="timeline">
+        <div class="tl-step">
+          <div class="month">🚩 ১ম মাস</div>
+          <p>প্রকল্প-সংক্রান্ত নথি সংগ্রহ, জ্ঞানভাণ্ডারের নকশা প্রণয়ন, এআই প্রম্পট টেমপ্লেট তৈরি ও প্রশাসনিক অনুমোদন গ্রহণ।</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-connect"></div>
+          <div class="month">⚙️ ২য় মাস</div>
+          <p>এআই-সহায়ক খসড়া প্রণয়নের পাইলট কার্যক্রম পরিচালনা, কর্মকর্তাদের ওরিয়েন্টেশন ও কর্মপ্রবাহ পরিমার্জন।</p>
+        </div>
+        <div class="tl-step">
+          <div class="tl-connect"></div>
+          <div class="month">🏁 ৩য় মাস</div>
+          <p>ফলাফল মূল্যায়ন, SOP প্রণয়ন, অর্জিত অভিজ্ঞতা লিপিবদ্ধকরণ এবং বৃহত্তর পরিসরে বাস্তবায়নের সুপারিশ।</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 RESOURCES -->
+    <section class="card" style="--accent:var(--orange)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V7z" stroke="#fff" stroke-width="2"/><path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2" stroke="#fff" stroke-width="2"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Resources &amp; AI tools</span>
+          <span class="card-title">৭. প্রয়োজনীয় সম্পদ ও এআই/ডিজিটাল টুলস</span>
+        </div>
+      </div>
+      <p>বিদ্যমান জনবল, আইসিটি সহায়তা, Claude/ChatGPT/Copilot, Microsoft 365, SharePoint/OneDrive ও প্রকল্প-সংক্রান্ত নথিপত্র।</p>
+      <div class="chip-row">
+        <span class="chip">💰 আনুমানিক বাজেট: ১৫–১৭ লক্ষ টাকা</span>
+      </div>
+    </section>
+
+    <!-- 08 KPI -->
+    <section class="card span2" style="--accent:var(--pink)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="4.5" stroke="#fff" stroke-width="2"/><circle cx="12" cy="12" r="1.2" fill="#fff"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Success indicators (KPIs)</span>
+          <span class="card-title">৮. সফলতা নির্দেশক</span>
+        </div>
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi-box"><div class="kpi-num">৩০%↓</div><div class="kpi-label">প্রকল্প নথি প্রস্তুতের সময় হ্রাস</div></div>
+        <div class="kpi-box"><div class="kpi-num">২০০+</div><div class="kpi-label">নথি ডিজিটাইজেশন সম্পন্ন</div></div>
+        <div class="kpi-box"><div class="kpi-num">৩০ জন</div><div class="kpi-label">কর্মকর্তা এআই-সহায়ক খসড়া ব্যবহার করছেন</div></div>
+        <div class="kpi-box"><div class="kpi-num">৮০%</div><div class="kpi-label">ব্যবহারকারী সন্তুষ্টির হার অর্জন</div></div>
+      </div>
+    </section>
+
+    <!-- 09 SUSTAINABILITY -->
+    <section class="card span3" style="--accent:var(--emerald)">
+      <div class="card-head">
+        <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M12 22s8-4.5 8-11V5l-8-3-8 3v6c0 6.5 8 11 8 11z" stroke="#fff" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div class="titles">
+          <span class="eyebrow-en">Sustainability strategy</span>
+          <span class="card-title">৯. স্থায়িত্ব কৌশল</span>
+        </div>
+      </div>
+      <div class="chip-row">
+        <span class="chip">📘 প্রাতিষ্ঠানিক SOP প্রণয়ন</span>
+        <span class="chip">🎓 কর্মকর্তাদের সক্ষমতা বৃদ্ধি</span>
+        <span class="chip">🔍 নিয়মিত পর্যবেক্ষণ</span>
+        <span class="chip">🏷️ শাখার মালিকানা নিশ্চিতকরণ</span>
+        <span class="chip">💵 বার্ষিক বাজেটে সংযুক্তিকরণ</span>
+        <span class="chip">🛠️ ধারাবাহিক রক্ষণাবেক্ষণ</span>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= REFLECTION FOOTER ================= -->
+  <div class="footer-band">
+    <div class="footer-head">
+      <span class="icon-badge"><svg viewBox="0 0 24 24" fill="none"><path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.5.4.8 1 .8 1.6v.5h5.4v-.5c0-.6.3-1.2.8-1.6A6 6 0 0012 3z" stroke="#241E63" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <div class="titles">
+        <span class="eyebrow-en">CIRAP</span>
+        <span class="card-title">১০. প্রতিফলন (Reflection)</span>
+      </div>
+    </div>
+    <div class="reflect-grid">
+      <div class="reflect-chip"><span class="dot">১</span>ক্ষুদ্র পরিসরের (Small-scale)</div>
+      <div class="reflect-chip"><span class="dot">২</span>উচ্চ প্রভাবসম্পন্ন (High-impact)</div>
+      <div class="reflect-chip"><span class="dot">৩</span>৩ মাসের মধ্যে বাস্তবায়নযোগ্য</div>
+      <div class="reflect-chip"><span class="dot">৪</span>স্বল্প ব্যয়সম্পন্ন</div>
+      <div class="reflect-chip"><span class="dot">৫</span>ডিজিটাল রূপান্তরমুখী</div>
+      <div class="reflect-chip"><span class="dot">৬</span>সহজে পরিমাপযোগ্য</div>
+    </div>
+    <div class="footer-note">CIRAP পোস্টার &nbsp;|&nbsp; "ডিজিটাল ট্রান্সফরমেশন অব পাবলিক অফিস" প্রশিক্ষণ — বিপিএটিসি–এডিবি &nbsp;|&nbsp; পরিকল্পনা ও উন্নয়ন উইং, মাউশি অধিদপ্তর</div>
+  </div>
+
+</div>
+</body>
+</html>
